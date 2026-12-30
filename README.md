@@ -1,5 +1,7 @@
 # LibreYOLO26 for Swift
 
+> **Model availability** — The Core ML uploads are pending. The Hugging Face links and download commands below will work once the models are public. In the meantime, [convert the original checkpoints locally](https://github.com/kylehowells/LibreYOLO26-Swift-Tools#convert-weights).
+
 Run LibreYOLO26 on iOS 17+ and macOS 14+ with Core ML. The Swift package uses Apple frameworks only and supports six tasks in five model sizes.
 
 [Installation](#install-the-package-and-the-weights) · [Quick start](#quick-start) · [Swift examples](#six-tasks) · [Swift vs. Python](#swift-vs-python)
