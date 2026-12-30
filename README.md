@@ -1,7 +1,5 @@
 # LibreYOLO26 for Swift
 
-> **Model availability** — The Core ML uploads are pending. The Hugging Face links and download commands below will work once the models are public. In the meantime, [convert the original checkpoints locally](https://github.com/kylehowells/LibreYOLO26-Swift-Tools#convert-weights).
-
 Run LibreYOLO26 on iOS 17+ and macOS 14+ with Core ML. The Swift package uses Apple frameworks only and supports six tasks in five model sizes.
 
 [Installation](#install-the-package-and-the-weights) · [Quick start](#quick-start) · [Swift examples](#six-tasks) · [Swift vs. Python](#swift-vs-python)
@@ -41,7 +39,7 @@ Weights ship separately. Start with **LibreYOLO26n** for a fast detector. Sizes 
 | Oriented boxes | LibreYOLO26n-obb | 1024 × 1024 | `YOLO26OrientedDetection` |
 | Classification | LibreYOLO26n-cls | 224 × 224 | `YOLO26Classification` |
 
-**Manual download** — Open the [Core ML collection on Hugging Face](https://huggingface.co/collections/iky1e/libreyolo26), select a model and follow its installation instructions. To download in a browser, open **Files and versions** and save all files under each `.mlpackage` with their original folder structure. Keep each `.mlpackage` directory intact. Pose includes both a `-poseSplit` package and a `-keypoints` decoder. The original Python `.pt` files cannot be opened by Core ML.
+**Manual download** — Open the [Core ML collection on Hugging Face](https://huggingface.co/collections/iky1e/libreyolo26-6b351f58cccaaff2a3aeb7e7), select a model and follow its installation instructions. To download in a browser, open **Files and versions** and save all files under each `.mlpackage` with their original folder structure. Keep each `.mlpackage` directory intact. Pose includes both a `-poseSplit` package and a `-keypoints` decoder. The original Python `.pt` files cannot be opened by Core ML.
 
 **Command line** — From the root of this repository, run the included [download script](Scripts/download-models.sh) with a current Hugging Face CLI that supports `hf cache verify`. If you installed via Xcode, you can also save just the script from that link and run it with Bash.
 
@@ -237,7 +235,7 @@ The view shares the underlying storage. Keep it alive and do not write to or rec
 
 ## Optional downloads managed by your app
 
-If your app needs on-demand models, add [swift-huggingface](https://github.com/huggingface/swift-huggingface) to the app alone. For example, with a repository containing one converted detector, download a pinned revision into a dedicated app-owned folder. Keep the compiled directory alive for the model's lifetime and move it to persistent storage if you want to reuse it on later launches.
+If your app needs on-demand models, add [swift-huggingface](https://github.com/huggingface/swift-huggingface) to the app alone. This example was tested with version 1.0.3. For example, with a repository containing one converted detector, download a pinned revision into a dedicated app-owned folder. Keep the compiled directory alive for the model's lifetime and move it to persistent storage if you want to reuse it on later launches.
 
 ```swift
 import HuggingFace
@@ -247,7 +245,7 @@ func downloadedDetector(repo: Repo.ID, revision: String, directory: URL,
     let client = HubClient(cache: .default)
     _ = try await client.downloadSnapshot(
         of: repo, kind: .model, to: directory, revision: revision,
-        matching: ["\(name).mlpackage/*"], progressHandler: { _ in }
+        matching: ["*.mlpackage/Manifest.json", "*.mlpackage/*.mlmodel", "*.mlpackage/*.bin"]
     )
     let package = directory.appendingPathComponent(name + ".mlpackage")
     let compiled = try await MLModel.compileModel(at: package)
